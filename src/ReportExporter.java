@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -23,6 +24,7 @@ public class ReportExporter {
     }
 
     public void export(AnalysisResult result, String fileName, Path destination) throws IOException {
-        Files.writeString(destination, "LOG SENTINEL - Resumen\n\n" + buildReport(result, fileName));
+        String content = "LOG SENTINEL - Resumen\n\n" + buildReport(result, fileName);
+        Files.write(destination, content.getBytes(StandardCharsets.UTF_8));
     }
 }

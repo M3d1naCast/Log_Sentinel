@@ -1,6 +1,8 @@
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
+import java.nio.file.Paths;
+
 import org.junit.jupiter.api.Test;
 
 class LogParserTest {
@@ -9,12 +11,11 @@ class LogParserTest {
 
     @Test
     void lineasCorrectasEIncorrectas() {
-        String text = """
-                2026-10-19 08:10:00|192.168.1.10|maria|LOGIN_SUCCESS
-                esto no es un log
-                2026-10-19 08:12:30|192.168.1.11|carlos|LOGIN_FAILED
-                2026-10-19 08:13:00|192.168.1.11|carlos
-                """;
+        String text =
+        "2026-10-19 08:10:00|192.168.1.10|maria|LOGIN_SUCCESS\n" +
+        "esto no es un log\n" +
+        "2026-10-19 08:12:30|192.168.1.11|carlos|LOGIN_FAILED\n" +
+        "2026-10-19 08:13:00|192.168.1.11|carlos\n";
         ParseResult r = parser.parseText(text);
         assertEquals(2, r.records().size());
         assertEquals(2, r.invalidLines());
@@ -34,6 +35,6 @@ class LogParserTest {
 
     @Test
     void archivoInexistente() {
-        assertThrows(Exception.class, () -> parser.parseFile(Path.of("no-existe.txt")));
+        assertThrows(Exception.class, () -> parser.parseFile(Paths.get("no-existe.txt")));
     }
 }
