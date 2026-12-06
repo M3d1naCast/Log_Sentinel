@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -27,7 +28,7 @@ public class LogAnalyzer {
             }
         });
         // 3 o más fallos con admin o root
-        for (String user : List.of("admin", "root")) {
+        for (String user : Arrays.asList("admin", "root")) {
             int count = failedByUser.getOrDefault(user, 0);
             if (count >= 3) {
                 alerts.add(new Alert(AlertType.CUENTA_IMPORTANTE,

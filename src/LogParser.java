@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
@@ -34,14 +35,14 @@ public class LogParser {
     }
 
     public ParseResult parseFile(Path path) throws IOException {
-        return parseText(Files.readString(path));
+        return parseText(new String(Files.readAllBytes(path), StandardCharsets.UTF_8));
     }
 
     public ParseResult parseText(String text) {
         List<LogRecord> records = new ArrayList<>();
         int invalid = 0;
         for (String line : text.split("\\R")) {
-            if (line.isBlank()) {
+            if (line.trim().isEmpty()) {
                 continue;
             }
             LogRecord record = parseLine(line);
