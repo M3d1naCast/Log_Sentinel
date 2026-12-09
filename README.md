@@ -31,3 +31,13 @@ Sin Maven (Windows, PowerShell):
 - `src/` código de la aplicación
 - `test/` pruebas JUnit
 - `samples/` archivos de ejemplo para probar
+
+## Organización del código
+- `DetectionRule`: interfaz común de las reglas de detección.
+- `BruteForceIpRule`: 5 o más fallos desde la misma IP.
+- `CriticalUserRule`: 3 o más fallos en `admin` o en `root` (cada cuenta por separado).
+- `LogAnalyzer`: cuenta los fallos y aplica todas las reglas. Para añadir una regla nueva basta con crear una clase que implemente `DetectionRule`.
+
+## Compatibilidad
+El proyecto compila y se ejecuta con **Java 8**.
+
